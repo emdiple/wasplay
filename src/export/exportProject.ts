@@ -54,7 +54,7 @@ function createMuxer(
       fastStart: 'in-memory',
       firstTimestampBehavior: 'offset',
       video: { codec: plan.video.muxerCodec as 'avc' | 'hevc' | 'av1', width, height },
-      audio: plan.audio ? { codec: 'aac', numberOfChannels: CHANNELS, sampleRate: SAMPLE_RATE } : undefined,
+      audio: plan.audio ? { codec: plan.audio.muxerCodec, numberOfChannels: CHANNELS, sampleRate: SAMPLE_RATE } : undefined,
     })
     return { muxer: muxer as unknown as AnyMuxer, target }
   }
